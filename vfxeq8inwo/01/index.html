@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 1 Schneekugel</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lady-logic.github.io/advent/vfxeq8inwo/01/">
+<meta property="og:title" content="Türchen 1 ❄️ Schüttel mal.">
+<meta property="og:description" content="18 Tage, eine Aufgabe: dich anfeuern.">
+<meta property="og:image" content="https://lady-logic.github.io/advent/vfxeq8inwo/01/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech-warm, kurz, nie Büro
+   IDEA: eine Schneekugel; statt Schnee rieseln Mutmacher
+   PICTURE: Glaskugel mit kleinem Haus (das neue Zuhause), Schnee wirbelt beim Schütteln
+   COLOUR and TYPE: Pastellrosa, Mint, Flieder mit Neon-Spritzern (Pink, Orange, Lime); Unbounded + Inter
+   LAYOUT: Titel, Kugel, Spruchkarte, Knopf; eine Spalte, zentriert */
+/* === Kalender-Basis: identisch auf allen Türchen === */
+:root{color-scheme:light;--bg:#fbeef1;--ink:#2b2233;--card:#ffffffd9;--pink:#ff2e88;--mint:#3fb6a8;--mintsoft:#a9ddd6;--rose:#f6a6b5;--orange:#ff7a45;--lime:#d4ec3a;--lilac:#ddd6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:
+ radial-gradient(40% 30% at 8% 6%,#ff5fa2cc,transparent 70%),
+ radial-gradient(30% 22% at 14% 14%,#ff9b6b99,transparent 70%),
+ radial-gradient(45% 35% at 95% 30%,#9fded4cc,transparent 70%),
+ radial-gradient(18% 14% at 88% 22%,#d4ec3a88,transparent 70%),
+ radial-gradient(50% 35% at 90% 96%,#ff6fa8bb,transparent 70%),
+ radial-gradient(25% 18% at 78% 90%,#ff8a4d99,transparent 70%),
+ radial-gradient(40% 30% at 4% 80%,#a9ddd6cc,transparent 70%),
+ linear-gradient(160deg,#f7c3cc,#f3e3ea 45%,#e7eef0);background-attachment:fixed}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px);max-width:640px;margin:0 auto;text-align:center}
+.kicker{font:700 14px Unbounded,sans-serif;color:var(--orange);margin:0 0 10px;letter-spacing:.02em}
+h1{font:900 clamp(36px,9vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1 span{color:var(--pink)}
+.lead{margin:0 auto 20px;max-width:34ch;opacity:.85}
+.btn{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font:700 18px Unbounded,sans-serif;cursor:pointer;box-shadow:0 6px 24px #ff2e8855}
+.btn:focus-visible,.globe:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+/* === Ende Basis === */
+.globe{display:block;width:min(100%,380px);margin:0 auto;cursor:pointer;border-radius:50%;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.globe svg{width:100%;height:auto;display:block;overflow:visible}
+.card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:20px;margin:8px auto 18px;min-height:112px;display:grid;place-items:center;box-shadow:0 8px 30px #ff2e8822;backdrop-filter:blur(6px)}
+.msg{font:700 clamp(18px,4.6vw,22px)/1.3 Unbounded,sans-serif;margin:0;text-wrap:balance}
+.msg.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.count{font-size:14px;margin:0 0 16px;color:var(--mint);font-weight:600}
+@media(prefers-reduced-motion:reduce){.msg.pop{animation:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <p class="kicker">Türchen 1 von 18</p>
+  <h1>Schüttel <span>mal.</span></h1>
+
+  <button class="globe" id="globe" aria-label="Schneekugel schütteln">
+    <svg viewBox="0 0 300 330" aria-hidden="true">
+      <defs>
+        <radialGradient id="glass" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#a9ddd6" stop-opacity=".85"/></radialGradient>
+        <linearGradient id="base" x1="0" x2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#ff7a45"/></linearGradient>
+      </defs>
+      <ellipse cx="150" cy="316" rx="110" ry="10" fill="#2b223322"/>
+      <circle cx="150" cy="140" r="120" fill="url(#glass)"/>
+      <path d="M40 190 Q150 165 260 190 A120 120 0 0 1 40 190Z" fill="#ffffff"/>
+      <g fill="none" stroke="#ff2e88" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ff2e8888)">
+        <path d="M118 182 V140 L150 112 L182 140 V182"/>
+        <path d="M108 148 L150 108 L192 148"/>
+      </g>
+      <rect x="140" y="146" width="20" height="20" rx="3" fill="#ffb13d" style="filter:drop-shadow(0 0 8px #ff7a45)"/>
+      <g id="snow" fill="#ffffff" style="filter:drop-shadow(0 0 1.5px #3fb6a8)"></g>
+      <circle cx="150" cy="140" r="120" fill="none" stroke="#3fb6a8" stroke-width="4"/>
+      <path d="M68 116 A88 88 0 0 1 120 62" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+      <path d="M70 248 H230 L250 310 H50 Z" fill="url(#base)" style="filter:drop-shadow(0 4px 10px #ff2e8855)"/>
+      <circle cx="96" cy="296" r="4" fill="#d4ec3a"/><circle cx="204" cy="262" r="3" fill="#a9ddd6"/>
+      <text x="150" y="292" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="900" font-size="28" fill="#fff">01</text>
+    </svg>
+  </button>
+
+  <div class="card"><p class="msg" id="msg" aria-live="polite">Tipp auf die Kugel oder schüttel dein Handy.</p></div>
+  <p class="count" id="count">0 von 4 Mutmachern gefunden</p>
+  <button class="btn" id="shake">Schütteln</button>
+
+</main>
+
+<script>
+{
+const LINES=[
+'Chaos ist nur Ordnung, die noch keinen festen Platz hat.',
+'„Nein.“ ist ein ganzer Satz. Heute im Angebot.',
+'Ein Kaffee ist Selbstfürsorge. Zwei Kaffee sind Strategie.',
+'Irgendwo im Süden sitzt jemand, der dich anfeuert. Ja, ich :-)'
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('snow');
+const P=[];const R=112,CX=150,CY=140,GROUND=y=>y>178;
+for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',(1.5+Math.random()*2.2).toFixed(1));g.appendChild(c);
+  const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*R*.9;
+  P.push({x:CX+Math.cos(a)*d*.9,y:Math.min(CY+Math.sin(a)*d,190),vx:0,vy:0,el:c})}
+function paint(){for(const p of P){p.el.setAttribute('cx',p.x.toFixed(1));p.el.setAttribute('cy',p.y.toFixed(1))}}
+let running=false;
+function step(){
+  let moving=false;
+  for(const p of P){
+    p.vy+=.035;p.vx*=.985;p.vy*=.985;p.vx+=(Math.random()-.5)*.06;
+    p.x+=p.vx;p.y+=p.vy;
+    const dx=p.x-CX,dy=p.y-CY,dist=Math.hypot(dx,dy);
+    if(dist>R){p.x=CX+dx/dist*R;p.y=CY+dy/dist*R;p.vx*=-.4;p.vy*=-.4}
+    if(GROUND(p.y)&&p.vy>0&&Math.abs(p.vy)<.6){p.vy=0;p.vx*=.8}
+    if(Math.abs(p.vx)>.02||Math.abs(p.vy)>.02)moving=true;
+  }
+  paint();
+  if(moving)requestAnimationFrame(step);else running=false;
+}
+const msg=document.getElementById('msg'),count=document.getElementById('count');
+let order=[...LINES.keys()].sort(()=>Math.random()-.5),idx=0;const found=new Set();
+let last=0;
+function shake(){
+  const now=Date.now();if(now-last<600)return;last=now;
+  if(!reduce){for(const p of P){p.vx=(Math.random()-.5)*9;p.vy=-Math.random()*7-1}if(!running){running=true;requestAnimationFrame(step)}}
+  const i=order[idx%order.length];idx++;found.add(i);
+  msg.textContent=LINES[i];msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop');
+  count.textContent=found.size===LINES.length?'Alle 4 gefunden. Morgen geht’s weiter. 💫':`${found.size} von 4 Mutmachern gefunden`;
+}
+let askedMotion=false;
+function enableMotion(){
+  if(askedMotion)return;askedMotion=true;
+  const listen=()=>addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(a&&Math.hypot(a.x||0,a.y||0,a.z||0)>22)shake()});
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){DeviceMotionEvent.requestPermission().then(s=>{if(s==='granted')listen()}).catch(()=>{})}else listen()}catch(e){}
+}
+document.getElementById('globe').addEventListener('click',()=>{enableMotion();shake()});
+document.getElementById('shake').addEventListener('click',()=>{enableMotion();shake()});
+paint();
+}
+</script>
+</body>
+</html>

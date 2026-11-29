@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 14 Rubbellos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lady-logic.github.io/advent/vfxeq8inwo/14/">
+<meta property="og:title" content="Türchen 14 🍀 Rubbel mal.">
+<meta property="og:description" content="Drei Felder. Drei Gewinne. Garantiert.">
+<meta property="og:image" content="https://lady-logic.github.io/advent/vfxeq8inwo/14/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech-warm, kurz, nie Büro
+   IDEA: ein Rubbellos, bei dem jedes Feld gewinnt
+   PICTURE: ein Los-Ticket mit drei Rubbelfeldern in Pink-Orange
+   COLOUR and TYPE: Pastellrosa, Mint, Flieder mit Neon-Spritzern (Pink, Orange, Lime); Unbounded + Inter
+   LAYOUT: Titel, Ticket mit drei Feldern untereinander, Zähler; alles auf einem Handybildschirm */
+/* === Kalender-Basis: identisch auf allen Türchen === */
+:root{color-scheme:light;--bg:#fbeef1;--ink:#2b2233;--card:#ffffffd9;--pink:#ff2e88;--mint:#3fb6a8;--mintsoft:#a9ddd6;--rose:#f6a6b5;--orange:#ff7a45;--lime:#d4ec3a;--lilac:#ddd6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:
+ radial-gradient(40% 30% at 8% 6%,#ff5fa2cc,transparent 70%),
+ radial-gradient(30% 22% at 14% 14%,#ff9b6b99,transparent 70%),
+ radial-gradient(45% 35% at 95% 30%,#9fded4cc,transparent 70%),
+ radial-gradient(18% 14% at 88% 22%,#d4ec3a88,transparent 70%),
+ radial-gradient(50% 35% at 90% 96%,#ff6fa8bb,transparent 70%),
+ radial-gradient(25% 18% at 78% 90%,#ff8a4d99,transparent 70%),
+ radial-gradient(40% 30% at 4% 80%,#a9ddd6cc,transparent 70%),
+ linear-gradient(160deg,#f7c3cc,#f3e3ea 45%,#e7eef0);background-attachment:fixed}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px);max-width:640px;margin:0 auto;text-align:center}
+.kicker{font:700 14px Unbounded,sans-serif;color:var(--orange);margin:0 0 10px;letter-spacing:.02em}
+h1{font:900 clamp(36px,9vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1 span{color:var(--pink)}
+.card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:20px;box-shadow:0 8px 30px #ff2e8822;backdrop-filter:blur(6px)}
+/* === Ende Basis === */
+.ticket{margin:18px auto 0;max-width:440px;background:#fff;border:2px dashed var(--pink);border-radius:20px;padding:16px 16px 18px;box-shadow:0 8px 30px #ff2e8822}
+.thead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font:700 13px Unbounded,sans-serif}
+.thead b{color:var(--pink)}.thead span{color:var(--mint)}
+.field{position:relative;height:clamp(84px,22vw,96px);border-radius:16px;margin-bottom:10px;background:linear-gradient(135deg,#fff7fb,#eef8f6);border:2px solid var(--lilac);display:grid;place-items:center;padding:8px 14px;overflow:hidden}
+.field:last-child{margin-bottom:0}
+.prize{margin:0;font:700 clamp(15px,4vw,18px)/1.25 Unbounded,sans-serif;text-wrap:balance}
+.prize small{display:block;font:600 12px Inter,sans-serif;color:var(--mint);margin-bottom:3px}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .5s}
+.field.done canvas{opacity:0;pointer-events:none}
+.field.done .prize{animation:pop .5s ease-out}
+.count{font-size:14px;margin:14px 0 0;color:var(--mint);font-weight:600}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.field canvas{transition:none}.field.done .prize{animation:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <p class="kicker">Türchen 14 von 18</p>
+  <h1>Rubbel <span>mal.</span></h1>
+
+  <div class="ticket">
+    <div id="fields"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite">Mit dem Finger freirubbeln</p>
+</main>
+
+<script>
+{
+const PRIZES=[
+ ['Gewinn','Ein Freifahrtschein für „Mach ich morgen“.'],
+ ['Gewinn','Zehn Minuten, in denen niemand „Mama!“ ruft.'],
+ ['Hauptgewinn','Das ist die letzte Woche vor deinem Urlaub.']
+];
+const wrap=document.getElementById('fields'),count=document.getElementById('count');
+wrap.innerHTML=PRIZES.map(([s,t],i)=>`<div class="field" data-i="${i}"><p class="prize"><small>${s}</small>${t}</p><canvas aria-label="Rubbelfeld ${i+1}, zum Freirubbeln wischen oder doppelt tippen"></canvas></div>`).join('');
+let doneN=0;
+function update(){count.textContent=`${doneN} von 3 freigerubbelt`}
+[...wrap.querySelectorAll('.field')].forEach(f=>{
+  const c=f.querySelector('canvas'),x=c.getContext('2d');let touched=false,done=false,down=false,last=null;
+  function paint(){
+    const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
+    const g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#ff2e88');g.addColorStop(1,'#ff7a45');
+    x.globalCompositeOperation='source-over';x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
+    x.fillStyle='#ffffff55';for(let i=0;i<26;i++){const px=(i*53)%r.width,py=(i*37)%r.height;x.beginPath();x.arc(px,py,2+(i%3),0,7);x.fill()}
+    x.fillStyle='#fff';x.font='700 15px Unbounded, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('✦ rubbeln ✦',r.width/2,r.height/2);
+  }
+  const ro=new ResizeObserver(()=>{if(!touched&&!done)paint()});ro.observe(c);
+  function pos(e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function scratch(p){
+    x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';x.lineWidth=34;
+    x.beginPath();x.moveTo((last||p).x,(last||p).y);x.lineTo(p.x,p.y);x.stroke();last=p;touched=true;
+  }
+  function check(){
+    if(done)return;const d=x.getImageData(0,0,c.width,c.height).data;let clear=0,n=0;
+    for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)clear++}
+    if(clear/n>.45)finish();
+  }
+  function finish(){if(done)return;done=true;f.classList.add('done');doneN++;update()}
+  c.addEventListener('pointerdown',e=>{down=true;last=null;try{c.setPointerCapture(e.pointerId)}catch(_){}scratch(pos(e))});
+  c.addEventListener('pointermove',e=>{if(down)scratch(pos(e))});
+  const up=()=>{if(down){down=false;last=null;check()}};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('dblclick',finish);
+});
+}
+</script>
+</body>
+</html>

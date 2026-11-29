@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 7 Kartonchaos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lady-logic.github.io/advent/vfxeq8inwo/07/">
+<meta property="og:title" content="Türchen 7 📦 Auspacken, bitte.">
+<meta property="og:description" content="Sechs Kartons. Keine Arbeit drin.">
+<meta property="og:image" content="https://lady-logic.github.io/advent/vfxeq8inwo/07/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech-warm, kurz, nie Büro
+   IDEA: Umzugskartons, die man ausnahmsweise gern auspackt
+   PICTURE: sechs beschriftete Kartons; beim Antippen klappt der Deckel auf und ein Satz springt raus
+   COLOUR and TYPE: Pastellrosa, Mint, Flieder mit Neon-Spritzern (Pink, Orange, Lime); Unbounded + Inter
+   LAYOUT: Titel, Kartongitter 3×2, Spruchkarte; passt auf einen Handybildschirm */
+/* === Kalender-Basis: identisch auf allen Türchen === */
+:root{color-scheme:light;--bg:#fbeef1;--ink:#2b2233;--card:#ffffffd9;--pink:#ff2e88;--mint:#3fb6a8;--mintsoft:#a9ddd6;--rose:#f6a6b5;--orange:#ff7a45;--lime:#d4ec3a;--lilac:#ddd6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:
+ radial-gradient(40% 30% at 8% 6%,#ff5fa2cc,transparent 70%),
+ radial-gradient(30% 22% at 14% 14%,#ff9b6b99,transparent 70%),
+ radial-gradient(45% 35% at 95% 30%,#9fded4cc,transparent 70%),
+ radial-gradient(18% 14% at 88% 22%,#d4ec3a88,transparent 70%),
+ radial-gradient(50% 35% at 90% 96%,#ff6fa8bb,transparent 70%),
+ radial-gradient(25% 18% at 78% 90%,#ff8a4d99,transparent 70%),
+ radial-gradient(40% 30% at 4% 80%,#a9ddd6cc,transparent 70%),
+ linear-gradient(160deg,#f7c3cc,#f3e3ea 45%,#e7eef0);background-attachment:fixed}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px);max-width:640px;margin:0 auto;text-align:center}
+.kicker{font:700 14px Unbounded,sans-serif;color:var(--orange);margin:0 0 10px;letter-spacing:.02em}
+h1{font:900 clamp(36px,9vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1 span{color:var(--pink)}
+.card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:20px;box-shadow:0 8px 30px #ff2e8822;backdrop-filter:blur(6px)}
+/* === Ende Basis === */
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+.box{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:16px}
+.box:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.box svg{width:100%;height:auto;display:block;overflow:visible}
+.flapL,.flapR{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box}
+.flapL{transform-origin:0% 100%}.flapR{transform-origin:100% 100%}
+.box.open .flapL{transform:rotate(-125deg)}.box.open .flapR{transform:rotate(125deg)}
+.box.open .tape{opacity:0}
+.pop{transform:translateY(20px);opacity:0;transition:transform .5s .15s cubic-bezier(.3,1.6,.5,1),opacity .3s .15s}
+.box.open .pop{transform:none;opacity:1}
+.box.locked{opacity:.55;cursor:not-allowed}
+.box:not(.open):not(.locked):active svg{transform:scale(.96)}
+.msgcard{min-height:104px;display:grid;place-items:center}
+.msg{font:700 clamp(17px,4.4vw,21px)/1.3 Unbounded,sans-serif;margin:0;text-wrap:balance}
+.msg.in{animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.count{font-size:14px;margin:12px 0 0;color:var(--mint);font-weight:600}
+@media(prefers-reduced-motion:reduce){.flapL,.flapR,.pop{transition:none}.msg.in{animation:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <p class="kicker">Türchen 7 von 18</p>
+  <h1>Auspacken, <span>bitte.</span></h1>
+
+  <div class="boxes" id="boxes"></div>
+
+  <div class="card msgcard"><p class="msg" id="msg" aria-live="polite">Sechs Kartons. Ausnahmsweise ohne Arbeit drin.</p></div>
+  <p class="count" id="count">0 von 6 ausgepackt</p>
+</main>
+
+<script>
+{
+const BOX=[
+ {l:'Kram',c:'#f6a6b5',t:'Die Kartons laufen nicht weg. Leider.',i:'star'},
+ {l:'Wichtig!!',c:'#a9ddd6',t:'Du bist nicht im Rückstand. Du bist mittendrin.',i:'heart'},
+ {l:'Küche',c:'#ddd6e6',t:'Fertig ist überbewertet. „Gemütlich genug“ reicht völlig.',i:'cup'},
+ {l:'???',c:'#ffd3bf',t:'Wer so viel trägt, darf auch mal was abstellen.',i:'star'},
+ {l:'Bücher',c:'#e6f2b0',t:'Neues Zuhause, neues Kapitel. Die ersten Seiten sind immer die unordentlichsten.',i:'heart'},
+ {l:'Zuhause',c:'#ff9cc6',t:'Angekommen. Der Rest findet seinen Platz.',i:'house',last:true}
+];
+const ICON={
+ star:'<polygon points="50,6 56,20 71,21 59,30 63,45 50,37 37,45 41,30 29,21 44,20" fill="#ff7a45"/>',
+ heart:'<path d="M50 44 C30 32 32 14 44 14 C48 14 50 18 50 20 C50 18 52 14 56 14 C68 14 70 32 50 44Z" fill="#ff2e88"/>',
+ cup:'<rect x="38" y="20" width="22" height="22" rx="4" fill="#fff" stroke="#2b2233" stroke-width="2.5"/><path d="M60 25 q8 0 8 6 q0 6 -8 6" fill="none" stroke="#2b2233" stroke-width="2.5"/><path d="M44 16 q-3 -5 0 -10 M53 16 q-3 -5 0 -10" stroke="#3fb6a8" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ house:'<path d="M34 44 V28 L50 14 L66 28 V44Z" fill="none" stroke="#ff2e88" stroke-width="4" stroke-linejoin="round"/><rect x="45" y="30" width="10" height="10" rx="2" fill="#d4ec3a"/>'
+};
+const wrap=document.getElementById('boxes'),msg=document.getElementById('msg'),count=document.getElementById('count');
+const opened=new Set();
+function boxSvg(b){
+  return `<svg viewBox="0 0 100 112" aria-hidden="true">
+   <ellipse cx="50" cy="108" rx="38" ry="4" fill="#2b223318"/>
+   <g class="pop">${ICON[b.i]}</g>
+   <rect x="13" y="46" width="74" height="60" rx="6" fill="${b.c}" stroke="#2b2233" stroke-width="2.5"/>
+   <path d="M13 58 H87" stroke="#2b223333" stroke-width="2"/>
+   <path class="flapL" d="M13 46 H50 V58 H13Z" fill="${b.c}" stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"/>
+   <path class="flapR" d="M50 46 H87 V58 H50Z" fill="${b.c}" stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"/>
+   <rect class="tape" x="44" y="44" width="12" height="28" fill="#ff2e88" opacity=".85"/>
+   <text x="50" y="92" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${b.l.length>7?10:12}" fill="#2b2233">${b.l}</text>
+  </svg>`;
+}
+wrap.innerHTML=BOX.map((b,i)=>`<button type="button" class="box${b.last?' locked':''}" data-i="${i}" aria-label="Karton ${b.l} öffnen"${b.last?' aria-disabled="true"':''}>${boxSvg(b)}</button>`).join('');
+function say(t){msg.textContent=t;msg.classList.remove('in');void msg.offsetWidth;msg.classList.add('in')}
+wrap.addEventListener('click',e=>{
+  const el=e.target.closest('.box');if(!el)return;const i=+el.dataset.i,b=BOX[i];
+  if(el.classList.contains('locked')){say('Den heben wir uns für zum Schluss auf.');return}
+  if(!opened.has(i)){opened.add(i);el.classList.add('open');el.setAttribute('aria-label',`Karton ${b.l}, ausgepackt`)}
+  say(b.t);
+  const n=opened.size;
+  if(n===5){const last=wrap.querySelector('.locked');last.classList.remove('locked');last.removeAttribute('aria-disabled')}
+  count.textContent=`${n} von 6 ausgepackt`+(n===5?' · jetzt der letzte':'');
+});
+}
+</script>
+</body>
+</html>

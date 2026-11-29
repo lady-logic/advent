@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 4 Freitagabend</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lady-logic.github.io/advent/vfxeq8inwo/04/">
+<meta property="og:title" content="Türchen 4 🛋️ Dein Freitagabend, bitte.">
+<meta property="og:description" content="Stell dir deinen perfekten Abend zusammen.">
+<meta property="og:image" content="https://lady-logic.github.io/advent/vfxeq8inwo/04/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech-warm, kurz, nie Büro
+   IDEA: ein Konfigurator, aber für ihren eigenen Freitagabend
+   PICTURE: ein Zimmer bei Nacht, das sich live mit ihren Wünschen füllt
+   COLOUR and TYPE: Pastellrosa, Mint, Flieder mit Neon-Spritzern (Pink, Orange, Lime); Unbounded + Inter
+   LAYOUT: Titel, Szene, Auswahl, Rezeptkarte; ab 820px Szene neben der Auswahl */
+/* === Kalender-Basis: identisch auf allen Türchen === */
+:root{color-scheme:light;--bg:#fbeef1;--ink:#2b2233;--card:#ffffffd9;--pink:#ff2e88;--mint:#3fb6a8;--mintsoft:#a9ddd6;--rose:#f6a6b5;--orange:#ff7a45;--lime:#d4ec3a;--lilac:#ddd6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:
+ radial-gradient(40% 30% at 8% 6%,#ff5fa2cc,transparent 70%),
+ radial-gradient(30% 22% at 14% 14%,#ff9b6b99,transparent 70%),
+ radial-gradient(45% 35% at 95% 30%,#9fded4cc,transparent 70%),
+ radial-gradient(18% 14% at 88% 22%,#d4ec3a88,transparent 70%),
+ radial-gradient(50% 35% at 90% 96%,#ff6fa8bb,transparent 70%),
+ radial-gradient(25% 18% at 78% 90%,#ff8a4d99,transparent 70%),
+ radial-gradient(40% 30% at 4% 80%,#a9ddd6cc,transparent 70%),
+ linear-gradient(160deg,#f7c3cc,#f3e3ea 45%,#e7eef0);background-attachment:fixed}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px);max-width:640px;margin:0 auto;text-align:center}
+.kicker{font:700 14px Unbounded,sans-serif;color:var(--orange);margin:0 0 10px;letter-spacing:.02em}
+h1{font:900 clamp(36px,9vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1 span{color:var(--pink)}
+.lead{margin:0 auto 20px;max-width:34ch;opacity:.85}
+.btn{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font:700 18px Unbounded,sans-serif;cursor:pointer;box-shadow:0 6px 24px #ff2e8855}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:20px;box-shadow:0 8px 30px #ff2e8822;backdrop-filter:blur(6px)}
+/* === Ende Basis === */
+.band{max-width:1040px}
+.grid{display:grid;gap:20px;text-align:start;margin-top:18px}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.scene{position:sticky;top:20px}}
+.scene{border-radius:28px;overflow:hidden;background:#ffffff8c;border:2px solid #fff;box-shadow:0 8px 30px #2b223315}
+.scene svg{display:block;width:100%;height:auto}
+.grp{margin-bottom:18px}
+.grp h2{font:700 16px Unbounded,sans-serif;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--rose);background:#ffffffb3;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 14px #ff2e8866}
+.opts button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.go{width:100%}
+.recipe{display:none;margin-top:20px;text-align:start;border-style:dashed}
+.recipe.on{display:block;animation:pop .5s ease-out}
+.recipe h2{font:900 24px/1.15 Unbounded,sans-serif;margin:0 0 12px}
+.recipe dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}
+.recipe dt{font-weight:600;color:var(--mint)}
+.recipe dd{margin:0}
+.recipe .how{font:700 17px/1.35 Unbounded,sans-serif;margin:0 0 8px}
+.recipe .hint{font-size:14px;opacity:.75;margin:0}
+.steam path{animation:rise 2.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}
+.notes text{animation:float 3s ease-in-out infinite}
+.notes text:nth-child(2){animation-delay:1s}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.steam path,.notes text,.recipe.on{animation:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <p class="kicker">Türchen 4 von 18</p>
+  <h1>Dein Freitagabend, <span>bitte.</span></h1>
+
+  <div class="grid">
+    <div class="scene"><svg id="room" viewBox="0 0 320 240" role="img" aria-label="Dein Abend als Bild"></svg></div>
+    <div>
+      <div id="ctrl"></div>
+      <button class="btn go" id="go">Das ist mein Abend</button>
+    </div>
+  </div>
+
+  <section class="card recipe" id="recipe" aria-live="polite">
+    <h2>Rezept für heute Abend</h2>
+    <dl id="list"></dl>
+    <p class="how">Zubereitung: Alles andere kann bis Montag warten.</p>
+  </section>
+</main>
+
+<script>
+{
+const G=[
+ {k:'ort',t:'Wo?',o:[['sofa','Sofa'],['wanne','Badewanne'],['bett','Bett um 21 Uhr']]},
+ {k:'drink',t:'Was trinkst du?',o:[['tee','Tee'],['kakao','Heiße Schokolade'],['gluehwein','Glühwein'],['wein','Ein Glas Wein']]},
+ {k:'snack',t:'Was knabberst du?',o:[['kekse','Plätzchen'],['pizza','Pizza'],['schoko','Schokolade'],['nix','Nichts, nur Ruhe']]},
+ {k:'sound',t:'Was läuft?',o:[['still','Stille'],['xmas','Weihnachtslieder'],['playlist','Lieblingsplaylist'],['serie','Eine Serie']]}
+];
+let S={ort:'sofa',drink:'kakao',snack:'kekse',sound:'xmas'};
+try{const s=JSON.parse(localStorage.getItem('abend04'));if(s)for(const k in S)if(s[k])S[k]=s[k]}catch(e){}
+const DRINK={tee:'#e0a24a',kakao:'#7a4a32',gluehwein:'#b0203f',wein:'#7d1838'};
+const room=document.getElementById('room');
+
+function place(){
+  if(S.ort==='sofa')return `<rect x="34" y="112" width="166" height="52" rx="18" fill="#ff5fa2"/><rect x="34" y="150" width="166" height="38" rx="12" fill="#ff2e88"/><rect x="22" y="132" width="28" height="60" rx="13" fill="#ff5fa2"/><rect x="184" y="132" width="28" height="60" rx="13" fill="#ff5fa2"/><path d="M70 150 q30 -14 70 0 v34 h-70z" fill="#a9ddd6"/><path d="M70 160 h70 M70 170 h70" stroke="#3fb6a8" stroke-width="2"/><rect x="40" y="194" width="8" height="8" fill="#2b2233"/><rect x="186" y="194" width="8" height="8" fill="#2b2233"/>`;
+  if(S.ort==='wanne'){let b='';[[60,142,10],[78,136,12],[100,140,9],[122,134,13],[146,140,10],[168,137,11],[186,142,8]].forEach(([x,y,r])=>b+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#a9ddd6" stroke-width="2"/>`);
+    return `<path d="M34 146 H206 V170 Q206 196 180 196 H60 Q34 196 34 170Z" fill="#fff" stroke="#3fb6a8" stroke-width="4"/>${b}<path d="M60 196 l-6 8 M180 196 l6 8" stroke="#3fb6a8" stroke-width="4" stroke-linecap="round"/><circle cx="218" cy="118" r="5" fill="#ff7a45"/><path d="M206 146 V112 q0 -8 12 -6" fill="none" stroke="#3fb6a8" stroke-width="4"/>`;}
+  return `<rect x="26" y="104" width="22" height="92" rx="8" fill="#ff5fa2"/><rect x="26" y="150" width="190" height="40" rx="8" fill="#c9bde0"/><ellipse cx="74" cy="142" rx="24" ry="10" fill="#fff"/><rect x="92" y="136" width="124" height="30" rx="12" fill="#a9ddd6"/><path d="M110 146 h90 M110 156 h90" stroke="#3fb6a8" stroke-width="2"/><text x="190" y="120" font-family="Unbounded,sans-serif" font-weight="700" font-size="14" fill="#3fb6a8">z z</text>`;
+}
+function snack(){
+  if(S.snack==='kekse')return `<ellipse cx="292" cy="168" rx="18" ry="5" fill="#fff"/><circle cx="286" cy="163" r="6" fill="#e0a24a"/><circle cx="298" cy="162" r="6" fill="#ffb13d"/><circle cx="292" cy="157" r="5" fill="#e0a24a"/>`;
+  if(S.snack==='pizza')return `<ellipse cx="292" cy="168" rx="18" ry="5" fill="#fff"/><path d="M278 166 L306 166 L292 146Z" fill="#ffb13d"/><circle cx="290" cy="160" r="2.5" fill="#ff2e88"/><circle cx="296" cy="163" r="2" fill="#ff2e88"/>`;
+  if(S.snack==='schoko')return `<rect x="280" y="154" width="24" height="14" rx="2" fill="#7a4a32"/><path d="M288 154v14M296 154v14M280 161h24" stroke="#5a3424" stroke-width="1.2"/>`;
+  return '';
+}
+function sound(){
+  if(S.sound==='xmas'||S.sound==='playlist'){const c=S.sound==='xmas'?'#ff2e88':'#ff7a45';return `<g class="notes" font-size="22" fill="${c}"><text x="40" y="60">♪</text><text x="66" y="44">♫</text><text x="96" y="64">♪</text></g>`;}
+  if(S.sound==='serie')return `<rect x="38" y="30" width="80" height="50" rx="6" fill="#2b2233"/><rect x="44" y="36" width="68" height="38" rx="3" fill="#a9ddd6"/><circle cx="78" cy="55" r="9" fill="#ff2e88"/><path d="M75 50 l8 5 l-8 5z" fill="#fff"/><rect x="74" y="80" width="8" height="6" fill="#2b2233"/>`;
+  return `<text x="40" y="60" font-family="Unbounded,sans-serif" font-weight="700" font-size="14" fill="#3fb6a8">pssst</text>`;
+}
+function draw(){
+  const d=DRINK[S.drink];const glass=S.drink==='wein';
+  const cup=glass
+   ?`<path d="M250 136 h22 q0 18 -11 20 q-11 -2 -11 -20z" fill="#ffffffcc" stroke="#2b2233" stroke-width="2"/><path d="M252 142 h18 q-1 11 -9 12 q-8 -1 -9 -12z" fill="${d}"/><path d="M261 156 v10 M253 167 h16" stroke="#2b2233" stroke-width="2"/>`
+   :`<rect x="248" y="140" width="28" height="28" rx="5" fill="#fff" stroke="#2b2233" stroke-width="2"/><ellipse cx="262" cy="143" rx="12" ry="3" fill="${d}"/><path d="M276 147 q9 0 9 7 q0 7 -9 7" fill="none" stroke="#2b2233" stroke-width="2"/><g class="steam" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><path d="M256 132 q-4 -6 0 -12 q4 -6 0 -12"/><path d="M267 132 q-4 -6 0 -12 q4 -6 0 -12"/></g>`;
+  room.innerHTML=`<rect width="320" height="240" fill="#f7e9ef"/><rect y="200" width="320" height="40" fill="#ead9e4"/>
+  <rect x="200" y="22" width="96" height="76" rx="10" fill="#2b2233"/><circle cx="266" cy="48" r="13" fill="#fff4c2"/><circle cx="271" cy="44" r="12" fill="#2b2233"/>
+  <circle cx="222" cy="40" r="1.6" fill="#fff"/><circle cx="238" cy="72" r="1.4" fill="#fff"/><circle cx="282" cy="80" r="1.6" fill="#fff"/><circle cx="214" cy="84" r="1.2" fill="#d4ec3a"/>
+  <path d="M248 22 v76 M200 60 h96" stroke="#f7e9ef" stroke-width="3"/>
+  ${place()}
+  <rect x="236" y="168" width="78" height="10" rx="4" fill="#3fb6a8"/><path d="M244 178 v24 M306 178 v24" stroke="#3fb6a8" stroke-width="5" stroke-linecap="round"/>
+  ${cup}${snack()}${sound()}
+  `;
+}
+const ctrl=document.getElementById('ctrl');
+function render(){
+  ctrl.innerHTML=G.map(g=>`<div class="grp"><h2>${g.t}</h2><div class="opts">${g.o.map(([v,n])=>`<button type="button" data-k="${g.k}" data-v="${v}" aria-pressed="${S[g.k]===v}">${n}</button>`).join('')}</div></div>`).join('');
+  draw();
+  try{localStorage.setItem('abend04',JSON.stringify(S))}catch(e){}
+}
+ctrl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=b.dataset.v;render()});
+const name=k=>G.find(g=>g.k===k).o.find(o=>o[0]===S[k])[1];
+document.getElementById('go').addEventListener('click',()=>{
+  const rows=[['Wo',name('ort')],['Dazu',name('drink')+(S.snack==='nix'?'':' und '+name('snack'))],['Soundtrack',name('sound')]];
+  if(S.snack==='nix')rows.splice(2,0,['Snack','Nichts, nur Ruhe']);
+  document.getElementById('list').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  const r=document.getElementById('recipe');r.classList.remove('on');void r.offsetWidth;r.classList.add('on');
+  r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+render();
+}
+</script>
+</body>
+</html>

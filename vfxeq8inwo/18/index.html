@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 18 Urlaub</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lady-logic.github.io/advent/vfxeq8inwo/18/">
+<meta property="og:title" content="Türchen 18 ❄️ Zuklappen, bitte.">
+<meta property="og:description" content="Ein Knopf noch. Dann ist Urlaub.">
+<meta property="og:image" content="https://lady-logic.github.io/advent/vfxeq8inwo/18/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech-warm, ein letzter Lacher, dann Ruhe
+   IDEA: der letzte Handgriff vor dem Urlaub: Laptop zu
+   PICTURE: ein offener Laptop voller Benachrichtigungen; zugeklappt fällt Schnee über die ganze Seite
+   COLOUR and TYPE: Pastellrosa, Mint, Flieder mit Neon-Spritzern (Pink, Orange, Lime); Unbounded + Inter
+   LAYOUT: Titel, Laptop, Knopf, danach Abschiedskarte; alles auf einem Handybildschirm */
+/* === Kalender-Basis: identisch auf allen Türchen === */
+:root{color-scheme:light;--bg:#fbeef1;--ink:#2b2233;--card:#ffffffd9;--pink:#ff2e88;--mint:#3fb6a8;--mintsoft:#a9ddd6;--rose:#f6a6b5;--orange:#ff7a45;--lime:#d4ec3a;--lilac:#ddd6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:
+ radial-gradient(40% 30% at 8% 6%,#ff5fa2cc,transparent 70%),
+ radial-gradient(30% 22% at 14% 14%,#ff9b6b99,transparent 70%),
+ radial-gradient(45% 35% at 95% 30%,#9fded4cc,transparent 70%),
+ radial-gradient(18% 14% at 88% 22%,#d4ec3a88,transparent 70%),
+ radial-gradient(50% 35% at 90% 96%,#ff6fa8bb,transparent 70%),
+ radial-gradient(25% 18% at 78% 90%,#ff8a4d99,transparent 70%),
+ radial-gradient(40% 30% at 4% 80%,#a9ddd6cc,transparent 70%),
+ linear-gradient(160deg,#f7c3cc,#f3e3ea 45%,#e7eef0);background-attachment:fixed}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px);max-width:640px;margin:0 auto;text-align:center}
+.kicker{font:700 14px Unbounded,sans-serif;color:var(--orange);margin:0 0 10px;letter-spacing:.02em}
+h1{font:900 clamp(36px,9vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1 span{color:var(--pink)}
+.btn{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font:700 18px Unbounded,sans-serif;cursor:pointer;box-shadow:0 6px 24px #ff2e8855}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:20px;box-shadow:0 8px 30px #ff2e8822;backdrop-filter:blur(6px)}
+/* === Ende Basis === */
+.laptop{width:min(100%,360px);margin:16px auto 18px;display:block}
+.laptop svg{width:100%;height:auto;display:block;overflow:visible}
+#lid{transform-box:view-box;transform-origin:160px 196px;transition:transform .9s cubic-bezier(.6,0,.3,1)}
+.closed #lid{transform:scaleY(.05)}
+#screen{transition:opacity .4s}
+.closed #screen{opacity:0}
+.note{animation:ping 2.4s ease-in-out infinite}
+.note:nth-of-type(2){animation-delay:.4s}.note:nth-of-type(3){animation-delay:.8s}.note:nth-of-type(4){animation-delay:1.2s}
+@keyframes ping{0%,100%{transform:translateX(0)}6%{transform:translateX(-3px)}12%{transform:translateX(3px)}18%{transform:none}}
+.bye{display:none;margin:0 0 18px}
+.bye.on{display:block;animation:pop .6s .5s both ease-out}
+.bye h2{font:900 clamp(26px,7vw,34px)/1.1 Unbounded,sans-serif;margin:0 0 6px;color:var(--pink)}
+.bye p{margin:0;font:700 16px/1.4 Unbounded,sans-serif}
+.tease{font-size:14px;color:var(--mint);font-weight:600;min-height:1.4em;margin:10px 0 0}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#lid,#screen{transition:none}.note,.bye.on{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="band">
+  <p class="kicker">Türchen 18 von 18</p>
+  <h1>Zuklappen, <span>bitte.</span></h1>
+
+  <div class="laptop" id="laptop">
+    <svg viewBox="0 0 320 220" aria-hidden="true">
+      <ellipse cx="160" cy="212" rx="150" ry="7" fill="#2b223322"/>
+      <g id="lid">
+        <rect x="40" y="8" width="240" height="188" rx="14" fill="#2b2233"/>
+        <g id="screen">
+          <rect x="50" y="18" width="220" height="168" rx="6" fill="#fff7fb"/>
+          <rect x="50" y="18" width="220" height="22" rx="6" fill="#ddd6e6"/>
+          <circle cx="62" cy="29" r="3.5" fill="#ff2e88"/><circle cx="74" cy="29" r="3.5" fill="#ff7a45"/><circle cx="86" cy="29" r="3.5" fill="#d4ec3a"/>
+          <g font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#2b2233">
+            <g class="note"><rect x="62" y="50" width="196" height="26" rx="8" fill="#fff" stroke="#f6a6b5" stroke-width="1.5"/><circle cx="74" cy="63" r="4" fill="#ff2e88"/><text x="84" y="67">Kurze Frage … (47 Antworten)</text></g>
+            <g class="note"><rect x="62" y="82" width="196" height="26" rx="8" fill="#fff" stroke="#a9ddd6" stroke-width="1.5"/><circle cx="74" cy="95" r="4" fill="#3fb6a8"/><text x="84" y="99">Re: Re: Re: Dringend!!</text></g>
+            <g class="note"><rect x="62" y="114" width="196" height="26" rx="8" fill="#fff" stroke="#ffd3bf" stroke-width="1.5"/><circle cx="74" cy="127" r="4" fill="#ff7a45"/><text x="84" y="131">3 neue Meetings morgen</text></g>
+            <g class="note"><rect x="62" y="146" width="196" height="26" rx="8" fill="#fff" stroke="#ddd6e6" stroke-width="1.5"/><circle cx="74" cy="159" r="4" fill="#d4ec3a"/><text x="84" y="163">Posteingang: 99+</text></g>
+          </g>
+        </g>
+      </g>
+      <path d="M14 196 H306 L296 208 Q294 210 290 210 H30 Q26 210 24 208Z" fill="#ff2e88"/>
+      <rect x="136" y="196" width="48" height="5" rx="2.5" fill="#ff7a45"/>
+    </svg>
+  </div>
+
+  <div class="card bye" id="bye" aria-live="polite">
+    <h2>Schönen Urlaub!</h2>
+    <p>Der Laptop bleibt zu. Das ist eine Anweisung.</p>
+  </div>
+  <button class="btn" id="btn">Laptop zuklappen</button>
+  <p class="tease" id="tease" aria-live="polite"></p>
+</main>
+
+<script>
+{
+const lap=document.getElementById('laptop'),btn=document.getElementById('btn'),bye=document.getElementById('bye'),tease=document.getElementById('tease');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOPE=['Netter Versuch. Urlaub!','Nö.','Wirklich nicht.','Die Mails warten. Du nicht.','Okay, okay … nein.'];
+let closed=false,n=0;
+btn.addEventListener('click',()=>{
+  if(!closed){closed=true;lap.classList.add('closed');bye.classList.add('on');btn.textContent='Doch wieder aufklappen?';setTimeout(snow,reduce?0:700);return}
+  tease.textContent=NOPE[n%NOPE.length];n++;
+});
+function snow(){
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H;
+  const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+  const ro=new ResizeObserver(size);ro.observe(document.documentElement);size();
+  const cols=['#ffffff','#ffffff','#ffffff','#ff2e88','#a9ddd6','#d4ec3a'];
+  const F=Array.from({length:reduce?40:110},()=>({x:Math.random()*W,y:reduce?Math.random()*H:-Math.random()*H,r:1.5+Math.random()*3.5,s:.4+Math.random()*1.2,w:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for(const f of F){
+      if(!reduce){f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fillStyle=f.c;x.shadowColor='#3fb6a8';x.shadowBlur=f.c==='#ffffff'?3:0;x.fill();
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+}
+}
+</script>
+</body>
+</html>
